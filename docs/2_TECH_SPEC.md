@@ -272,14 +272,17 @@ uv run uvicorn back.main:app --reload --port 8000
 
 브라우저에서는 `127.0.0.1`이 아니라 `http://localhost:8000`으로 접속한다. 주소가 다르면 Origin 검사에서 거절된다.
 
-**Render [확인 필요]**
+**Render** (2026-12-18에 이 설정으로 배포해 동작을 확인했다)
 
 | 설정 | 값 |
 |---|---|
-| 종류 | Web Service, Free |
+| 주소 | `https://aiffel-saju-web.onrender.com` |
+| 종류 | Web Service, Free, Singapore |
 | Build | `uv sync --frozen --no-dev` |
 | Start | `uv run --no-sync uvicorn back.main:app --host 0.0.0.0 --port $PORT --workers 1` |
 | Health Check | `/healthz` |
+| 자동 배포 | 끔. 승인받은 뒤 `trigger_deploy`로 배포한다 |
+| Python, uv | 따로 설정하지 않는다. `.python-version`과 `uv.lock`을 보고 Render가 준비한다 |
 
 **배포 순서** (도구는 2.1을 따른다)
 1. Render 서비스를 만들고 환경 변수를 넣는다 (`APP_ENV=production`)

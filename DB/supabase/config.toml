@@ -2,8 +2,8 @@
 project_id = "jcwibfpyzfbriuzhxvhj"
 
 [auth]
-# 배포한 뒤에는 Render 주소로 바꾼다.
-site_url = "http://localhost:8000"
+# Render 배포 주소. 로컬 가입과 로그인에는 쓰이지 않는다.
+site_url = "https://aiffel-saju-web.onrender.com"
 additional_redirect_urls = []
 enable_signup = true
 enable_anonymous_sign_ins = false

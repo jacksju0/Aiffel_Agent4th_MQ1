@@ -15,7 +15,7 @@
 | 최소 비밀번호 길이 | `auth.minimum_password_length` | 8 |
 | 필수 문자 | `auth.password_requirements` | `letters_digits` |
 | CAPTCHA | `auth.captcha.enabled` | **끔** (MVP 예외) |
-| Site URL | `auth.site_url` | `http://localhost:8000` |
+| Site URL | `auth.site_url` | `https://aiffel-saju-web.onrender.com` |
 | Redirect 허용 목록 | `auth.additional_redirect_urls` | 비움 |
 
 MVP 예외 두 가지는 실제 사용자를 받기 전에 켠다.
