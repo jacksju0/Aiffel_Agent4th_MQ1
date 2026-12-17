@@ -39,5 +39,5 @@ desktop.ini
 
 # Claude Code / oh-my-claudecode 로컬 상태
 .claude/settings.local.json
-.omc/*
+**/.omc/*
 !.omc/skills/
