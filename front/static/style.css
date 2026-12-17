@@ -197,6 +197,10 @@ button.quiet {
   background: var(--notice);
 }
 
+.notice > :last-child {
+  margin-bottom: 0;
+}
+
 .switch {
   text-align: center;
 }

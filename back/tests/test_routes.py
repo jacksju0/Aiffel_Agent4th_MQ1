@@ -73,6 +73,12 @@ def test_pages_open(client, path):
     assert client.get(path).status_code == 200
 
 
+def test_signup_shows_demo_notice_and_contact(client):  # D11
+    response = client.get("/signup")
+    assert "시연과 테스트용" in response.text
+    assert "https://github.com/jacksju0/Aiffel_Agent4th_MQ1/issues" in response.text
+
+
 def test_index_moves_to_input(client):
     response = client.get("/", follow_redirects=False)
     assert response.status_code == 303

@@ -3,6 +3,10 @@
 {% from "_errors.html" import error, error_attributes, form_error with context %}
 {% block content %}
 <h1>가입</h1>
+<div class="notice">
+  <p>시연과 테스트용 서비스입니다. 예고 없이 중단되거나 계정이 삭제될 수 있습니다.</p>
+  <p>문의와 탈퇴 요청은 <a href="https://github.com/jacksju0/Aiffel_Agent4th_MQ1/issues" target="_blank" rel="noopener">GitHub Issues</a>에 남겨 주세요. 누구나 볼 수 있는 곳이므로 이메일 같은 개인정보는 적지 마세요.</p>
+</div>
 <form class="card" method="post" action="/signup">
   {{ form_error() }}
   <div class="field">
