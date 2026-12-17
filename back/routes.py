@@ -7,6 +7,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
+from pydantic import AfterValidator
 
 from back import auth
 from back.auth import AuthRejected, AuthUnavailable, User, current_user, require_user
@@ -36,6 +37,15 @@ SIGNUP_REJECTIONS = {  # Supabase의 오류 코드별 안내
     "weak_password": ("password", PASSWORD_RULE_MESSAGE),
 }
 
+
+def require_encodable(text: str) -> str:
+    """UTF-8로 바꿀 수 없는 글자는 화면과 Supabase로 보낼 때 500이 되므로 먼저 거절한다."""
+    text.encode()  # UnicodeEncodeError는 ValueError이므로 422로 답한다
+    return text
+
+
+FormText = Annotated[str, Form(), AfterValidator(require_encodable)]
+
 router = APIRouter()
 templates = Jinja2Templates(directory=TEMPLATES_DIR)
 
@@ -53,10 +63,10 @@ def show_signup(request: Request) -> HTMLResponse:
 @router.post("/signup")
 def sign_up(
     request: Request,
-    email: Annotated[str, Form()] = "",
-    password: Annotated[str, Form()] = "",
-    password_confirm: Annotated[str, Form()] = "",
-    agree: Annotated[str, Form()] = "",
+    email: FormText = "",
+    password: FormText = "",
+    password_confirm: FormText = "",
+    agree: FormText = "",
 ) -> Response:
     email = email.strip()
     errors = check_signup(email, password, password_confirm, agree)
@@ -82,8 +92,8 @@ def show_login(request: Request) -> HTMLResponse:
 @router.post("/login")
 def log_in(
     request: Request,
-    email: Annotated[str, Form()] = "",
-    password: Annotated[str, Form()] = "",
+    email: FormText = "",
+    password: FormText = "",
 ) -> Response:
     email = email.strip()
     if not email or not password:
@@ -115,10 +125,10 @@ def show_input(request: Request) -> HTMLResponse:
 @router.post("/saju", dependencies=[Depends(require_user)])
 def show_result(
     request: Request,
-    birth_date: Annotated[str, Form()] = "",
-    birth_time: Annotated[str, Form()] = "",
-    time_unknown: Annotated[str, Form()] = "",
-    gender: Annotated[str, Form()] = "",
+    birth_date: FormText = "",
+    birth_time: FormText = "",
+    time_unknown: FormText = "",
+    gender: FormText = "",
 ) -> HTMLResponse:
     errors = {}
     parsed_date = parsed_time = None

@@ -21,7 +21,8 @@ DEFAULT_ERROR_MESSAGE = "요청을 처리할 수 없습니다."
 
 
 def create_app(settings: Settings) -> FastAPI:
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    # 끝의 /를 떼는 이동은 요청의 Host와 http를 그대로 써서 다른 주소로 보낼 수 있다.
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False)
     app.state.settings = settings
     app.middleware("http")(protect)
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")

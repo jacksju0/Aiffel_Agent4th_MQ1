@@ -118,3 +118,23 @@ def test_only_publishable_key_is_accepted(monkeypatch, key):
     with pytest.raises(SystemExit) as stopped:
         load_settings()
     assert not key or key not in str(stopped.value)
+
+
+@pytest.mark.parametrize("path", ["/login/", "/signup/", "/saju/"])
+def test_trailing_slash_does_not_redirect_to_requested_host(browser, path):
+    response = browser.get(path, headers={"host": "evil.example"})
+    assert response.status_code == 404
+    assert "location" not in response.headers
+
+
+@pytest.mark.parametrize(
+    ("path", "field"),
+    [("/login", "email"), ("/login", "password"), ("/signup", "email"), ("/signup", "password"), ("/saju", "birth_date")],
+)
+def test_text_that_cannot_be_encoded_is_refused(member, supabase, path, field):
+    body = f'--X\r\nContent-Disposition: form-data; name="{field}"\r\n\r\n\\ud800\r\n--X--\r\n'
+    headers = {"content-type": "multipart/form-data; boundary=X; charset=unicode_escape"}
+    response = member.post(path, content=body, headers=headers)
+    assert response.status_code == 422
+    assert "요청을 처리할 수 없습니다" in response.text
+    assert supabase.requests == []

@@ -182,7 +182,7 @@ calculate(birth_date: date, birth_time: time | None) -> SajuResult
 | HttpOnly | 켬. JavaScript가 읽지 못한다 |
 | Secure | 배포에서는 켬, 로컬 HTTP에서는 끔 (`APP_ENV`로 결정) |
 | SameSite | Lax |
-| Max-Age | 7일. 지나면 다시 로그인한다 |
+| Max-Age | 7일. 마지막으로 로그인하거나 토큰을 갱신한 때부터 센다. 지나면 다시 로그인한다 |
 | Path | `/` |
 
 ### 6.4 Supabase 설정
