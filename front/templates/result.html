@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}사주 결과{% endblock %}
+{% block header_action %}{% include "_logout.html" %}{% endblock %}
+{% block content %}
+<h1>사주 결과</h1>
+<p class="summary">양력 {{ birth_date.year }}년 {{ birth_date.month }}월 {{ birth_date.day }}일 · {{ birth_time.strftime("%H:%M") if birth_time else "시간 모름" }} · {{ gender }}</p>
+
+<section class="card">
+  <h2>네 기둥</h2>
+  <ul class="pillars">
+    {% for pillar in pillars %}
+    <li>
+      <span class="label">{{ pillar.name }}</span>
+      {% if pillar.hanja %}
+      <span class="hanja" lang="zh-Hant">{{ pillar.hanja }}</span>
+      <span>{{ pillar.hangul }}</span>
+      {% else %}
+      <span class="hanja">-</span>
+      <span>모름</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% for warning in result.warnings %}
+  <p class="notice">{{ warning }}</p>
+  {% endfor %}
+</section>
+
+<section class="card">
+  <h2>오행 개수</h2>
+  <ul class="elements">
+    {% for name, count in result.elements.items() %}
+    <li><span class="label">{{ name }}</span> <strong>{{ count }}개</strong></li>
+    {% endfor %}
+  </ul>
+  {% for text in interpretation.elements %}
+  <p>{{ text }}</p>
+  {% endfor %}
+</section>
+
+<section class="card">
+  <h2>풀이</h2>
+  {% for title, text in interpretation.day_master.items() %}
+  <h3>{{ title }}</h3>
+  <p>{{ text }}</p>
+  {% endfor %}
+</section>
+
+<p class="notice">재미로 보는 참고용이며 중요한 결정의 근거로 쓰지 마세요.</p>
+<a class="button" href="/saju">다시 입력</a>
+{% endblock %}

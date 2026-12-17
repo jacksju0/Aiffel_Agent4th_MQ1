@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}로그인{% endblock %}
+{% block content %}
+<h1>로그인</h1>
+<form class="card" method="post" action="/login">
+  <div class="field">
+    <label for="email">이메일</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+  </div>
+  <div class="field">
+    <label for="password">비밀번호</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+  </div>
+  <button type="submit">로그인</button>
+</form>
+<p class="switch">계정이 없나요? <a href="/signup">가입하기</a></p>
+{% endblock %}

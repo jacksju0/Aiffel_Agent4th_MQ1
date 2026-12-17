@@ -5,7 +5,12 @@ description = "가입한 사용자만 쓸 수 있는 사주팔자 웹 앱 MVP"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "fastapi>=0.168.2",
+    "jinja2>=3.1.6",
     "lunar-python==1.5.0",
+    "pydantic-settings>=2.16.4",
+    "python-multipart>=0.0.36",
+    "uvicorn>=0.58.0",
 ]
 
 [tool.uv]
@@ -17,5 +22,6 @@ testpaths = ["back/tests"]
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "pytest>=9.2.0",
 ]

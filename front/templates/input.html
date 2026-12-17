@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}생년월일시 입력{% endblock %}
+{% block header_action %}{% include "_logout.html" %}{% endblock %}
+{% macro error(name) %}{% if errors[name] %}<p class="error" id="{{ name }}-error">{{ errors[name] }}</p>{% endif %}{% endmacro %}
+{% macro error_attributes(name) %}{% if errors[name] %}aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}{% endmacro %}
+{% block content %}
+<h1>생년월일시 입력</h1>
+<form class="card" method="post" action="/saju">
+  <div class="field">
+    <label for="birth-date">생년월일 (양력)</label>
+    <input id="birth-date" name="birth_date" type="date" min="{{ first_date }}" max="{{ last_date }}" value="{{ values.birth_date }}" {{ error_attributes("birth_date") }} required>
+    {{ error("birth_date") }}
+  </div>
+  <div class="field">
+    <label for="birth-time">태어난 시간</label>
+    <input id="birth-time" name="birth_time" type="time" value="{{ values.birth_time }}" {{ error_attributes("birth_time") }}>
+    <label class="check">
+      <input id="time-unknown" name="time_unknown" type="checkbox" value="yes" {% if values.time_unknown %}checked{% endif %}>
+      <span>시간 모름</span>
+    </label>
+    {{ error("birth_time") }}
+  </div>
+  <fieldset class="field" {{ error_attributes("gender") }}>
+    <legend>성별</legend>
+    <div class="choices">
+      {% for value, label in genders.items() %}
+      <label class="check">
+        <input name="gender" type="radio" value="{{ value }}" {% if values.gender == value %}checked{% endif %} required>
+        <span>{{ label }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    {{ error("gender") }}
+  </fieldset>
+  <button type="submit">사주 보기</button>
+  <p class="hint">입력한 생년월일시는 저장하지 않습니다.</p>
+</form>
+{% endblock %}

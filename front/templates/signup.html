@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}가입{% endblock %}
+{% block content %}
+<h1>가입</h1>
+<form class="card" method="post" action="/signup">
+  <div class="field">
+    <label for="email">이메일</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+  </div>
+  <div class="field">
+    <label for="password">비밀번호</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" aria-describedby="password-hint" required>
+    <p class="hint" id="password-hint">8자 이상, 영문과 숫자를 모두 넣어 주세요.</p>
+  </div>
+  <div class="field">
+    <label for="password-confirm">비밀번호 확인</label>
+    <input id="password-confirm" name="password_confirm" type="password" autocomplete="new-password" required>
+  </div>
+  <dl class="privacy">
+    <dt>수집 항목</dt><dd>이메일</dd>
+    <dt>목적</dt><dd>로그인</dd>
+    <dt>보관 기간</dt><dd>탈퇴 요청 시까지</dd>
+  </dl>
+  <label class="check">
+    <input name="agree" type="checkbox" value="yes" required>
+    <span>위 내용에 동의하며, 만 14세 이상입니다.</span>
+  </label>
+  <button type="submit">가입하기</button>
+</form>
+<p class="switch">이미 계정이 있나요? <a href="/login">로그인</a></p>
+{% endblock %}
