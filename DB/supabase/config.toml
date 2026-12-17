@@ -1,0 +1,23 @@
+# 로그인 설정(기술명세서 6.4). 적지 않은 항목은 바뀌지 않는다. 키는 넣지 않는다.
+project_id = "jcwibfpyzfbriuzhxvhj"
+
+[auth]
+# 배포한 뒤에는 Render 주소로 바꾼다.
+site_url = "http://localhost:8000"
+additional_redirect_urls = []
+enable_signup = true
+enable_anonymous_sign_ins = false
+minimum_password_length = 8
+password_requirements = "letters_digits"
+
+[auth.email]
+enabled = true
+# MVP 예외. 운영 전에 켠다.
+enable_confirmations = false
+
+[auth.sms]
+enabled = false
+
+[auth.captcha]
+# MVP 예외. 운영 전에 켠다.
+enabled = false

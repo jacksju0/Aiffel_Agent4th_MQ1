@@ -8,8 +8,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from back import routes
-from back.config import ROOT, Settings
-from back.main import app, create_app
+from back.auth import User, current_user
+from back.config import ROOT
+from back.main import app
 
 VALID_FORM = {"birth_date": "1990-10-10", "birth_time": "14:30", "gender": "female"}
 REFERENCE_ONLY = "재미로 보는 참고용이며 중요한 결정의 근거로 쓰지 마세요"
@@ -17,8 +18,10 @@ RESULT_HEADING = "<h1>사주 결과</h1>"
 
 
 @pytest.fixture
-def client():
-    return TestClient(app, raise_server_exceptions=False)
+def client(monkeypatch):
+    """로그인한 브라우저. 로그인 자체는 test_auth.py에서 검사한다."""
+    monkeypatch.setitem(app.dependency_overrides, current_user, lambda: User(id="test-user"))
+    return TestClient(app, headers={"origin": "http://localhost:8000"}, raise_server_exceptions=False)
 
 
 def submit(client, **changes):
@@ -192,8 +195,3 @@ def test_server_error_hides_details(client, monkeypatch):  # C20
     assert "일시적인 오류가 발생했습니다" in response.text
     for secret in ["sb_publishable", "RuntimeError", "Traceback", "routes.py", str(ROOT), Path(__file__).name]:
         assert secret not in response.text
-
-
-def test_fake_login_cannot_start_in_production():
-    with pytest.raises(RuntimeError, match="APP_ENV=production"):
-        create_app(Settings(app_env="production"))

@@ -194,7 +194,7 @@ supabase config diff --workdir DB
 supabase config push --workdir DB
 ```
 
-`diff` 결과를 사용자에게 보여 주고 승인받은 뒤 `push`한다. 설정 항목의 정확한 이름은 적용할 때 확인한다. **[확인 필요]**
+`diff` 결과를 사용자에게 보여 주고 승인받은 뒤 `push`한다. 대상이 바뀌지 않도록 `--remote=<프로젝트 ID>`를 붙인다. 항목 이름은 확인했고 `DB/README.md`에 적었다(2026-12-18 적용).
 
 | 설정 | 값 |
 |---|---|

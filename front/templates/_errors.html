@@ -1,0 +1,3 @@
+{% macro error(name) %}{% if errors[name] %}<p class="error" id="{{ name }}-error">{{ errors[name] }}</p>{% endif %}{% endmacro %}
+{% macro error_attributes(name) %}{% if errors[name] %}aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}{% endmacro %}
+{% macro form_error() %}{% if errors.form %}<p class="error form-error" role="alert">{{ errors.form }}</p>{% endif %}{% endmacro %}

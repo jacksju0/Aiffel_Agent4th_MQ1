@@ -1,8 +1,7 @@
 {% extends "base.html" %}
 {% block title %}생년월일시 입력{% endblock %}
 {% block header_action %}{% include "_logout.html" %}{% endblock %}
-{% macro error(name) %}{% if errors[name] %}<p class="error" id="{{ name }}-error">{{ errors[name] }}</p>{% endif %}{% endmacro %}
-{% macro error_attributes(name) %}{% if errors[name] %}aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}{% endmacro %}
+{% from "_errors.html" import error, error_attributes with context %}
 {% block content %}
 <h1>생년월일시 입력</h1>
 <form class="card" method="post" action="/saju">
